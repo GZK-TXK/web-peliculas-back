@@ -1,7 +1,7 @@
 {
-  "name": "proyecto_pagina_peliculas",
+  "name": "web-peliculas-back",
   "version": "1.0.0",
-  "description": "\"# P-gina_web_pel-culas\"",
+  "description": "\"# web peliculas back\"",
   "main": "app.js",
   "scripts": {
     "start": "node ./src/app.js",
@@ -11,7 +11,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/esti2127/P-gina_web_pel-culas.git"
+    "url": "git+https://github.com/GZK-TXK/web-peliculas-back/"
   },
   "keywords": [],
   "author": "",
@@ -20,7 +20,7 @@
   "bugs": {
     "url": "https://github.com/esti2127/P-gina_web_pel-culas/issues"
   },
-  "homepage": "https://github.com/esti2127/P-gina_web_pel-culas#readme",
+  "homepage": "https://github.com/GZK-TXK/web-peliculas-back/blob/main/README.md",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cloudinary": "^1.21.0",
