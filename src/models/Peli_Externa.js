@@ -25,6 +25,11 @@ const getFilms = async (titulo) => {
     }
 
     const data = await resp.json();
+
+    if (data.Response === "False") {
+      throw new Error(data.Error || "Movie not found in OMDB")
+    }
+
     const { Title, Year, Runtime, Poster, Director, imdbID } = data
     return { Title, Year, Runtime, Poster, Director, imdbID }
 

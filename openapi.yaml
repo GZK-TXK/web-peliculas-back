@@ -9,7 +9,7 @@ info:
   contact:
     url: https://github.com/esti2127/Pagina_web_peliculas
 servers:
-  - url: http://localhost:3000/api-docs
+  - url: http://localhost:3000
     description: Servidor de desarrollo
 
 tags:
@@ -70,6 +70,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
 
   /api/auth/login:
     post:
@@ -106,6 +108,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
 
   /api/movies/search:
     get:
@@ -117,18 +121,14 @@ paths:
         la API externa OMDB y la guarda automáticamente.
       security:
         - BearerAuthAdmin: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - titulo
-              properties:
-                titulo:
-                  type: string
-                  example: "Inception"
+      parameters:
+        - name: titulo
+          in: query
+          required: true
+          description: Título de la película a buscar
+          schema:
+            type: string
+            example: "Inception"
       responses:
         "200":
           description: Película encontrada (local o externa)
@@ -139,7 +139,7 @@ paths:
                   - $ref: "#/components/schemas/MovieSearchLocalResponse"
                   - $ref: "#/components/schemas/MovieSearchExternalResponse"
         "400":
-          description: Película no encontrada
+          description: Parámetro de búsqueda inválido
           content:
             application/json:
               schema:
@@ -148,6 +148,14 @@ paths:
           $ref: "#/components/responses/UnauthorizedError"
         "403":
           $ref: "#/components/responses/ForbiddenError"
+        "404":
+          description: Película no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
 
   /api/movies/favorites:
     get:
@@ -175,6 +183,46 @@ paths:
           $ref: "#/components/responses/ServerError"
 
   /api/movies/favorites/{id}:
+    post:
+      tags:
+        - Favorites
+      summary: Agregar una película a favoritos
+      security:
+        - BearerAuthUser: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la película a agregar a favoritos
+          schema:
+            type: integer
+            example: 3
+      responses:
+        "200":
+          description: Película agregada a favoritos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Movie has been added to favs"
+                  fav:
+                    $ref: "#/components/schemas/FavoriteMovie"
+        "400":
+          description: Token no encontrado o datos inválidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "500":
+          $ref: "#/components/responses/ServerError"
     delete:
       tags:
         - Favorites
@@ -296,6 +344,8 @@ paths:
       tags:
         - Admin
       summary: Obtener detalle de una película por su código
+      security:
+        - BearerAuthAdmin: []
       parameters:
         - name: id
           in: path
@@ -311,6 +361,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/MovieDetailResponse"
+        "400":
+          description: Token no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
         "404":
           description: Película no encontrada en la base de datos
           content:
@@ -410,6 +470,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          description: Token no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "401":
           $ref: "#/components/responses/UnauthorizedError"
         "403":
@@ -573,10 +639,6 @@ components:
         message:
           type: string
           example: "Descripción del error"
-
-    TokenResponse:
-      type: string
-      example: "eyJhbGciOiJIUzI1NiIs..."
 
     # ────────────────────────────
     # Respuestas específicas

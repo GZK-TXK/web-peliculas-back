@@ -29,7 +29,7 @@ const loginUserService = async (email, password) => {
     const user = resp.rows[0]
  
     if (!user) {
-        throw new Error('User is not registred')
+        throw new Error('User is not registered')
     }
     const { password_hash: hash, ...userData } = user
     const isValidPassword = await verifyUserPassword(password, hash)

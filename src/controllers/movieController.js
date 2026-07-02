@@ -1,19 +1,17 @@
-const { database } = require("pg/lib/defaults")
 const { findMovieService, addNewMovieService, findMovieByIdService, getUserFavService, deleteFavService, getAllMoviesService, deleteMovieService, updateMovieService, setUserFavService } = require("../models/Movie")
 const getFilms = require("../models/Peli_Externa")
-const { setResponse } = require("../utils/utils")
 
 
 const searchMovie = async (req, res) => {
 
     try {
 
-        const movies = await findMovieService(req.body.titulo)
+        const movies = await findMovieService(req.query.titulo)
 
         if (movies.length === 0) {
 
             //api externa
-            const data = await getFilms(req.body.titulo)
+            const data = await getFilms(req.query.titulo)
 
             const { Title: titulo, Year, Runtime, Poster: imagen, Director: director, imdbID: codigo_pelicula } = data
 
@@ -38,10 +36,10 @@ const searchMovie = async (req, res) => {
         })
     } catch (error) {
         console.log(error)
-        return res.status(500).json({
-            ok: false,
-            message: "No movie found"
-        })
+        if (error.message === "Movie not found!" || error.message === "Movie not found in OMDB") {
+            return res.status(404).json({ ok: false, message: "Movie not found" })
+        }
+        return res.status(500).json({ ok: false, message: "Search error" })
     }
 
 }
@@ -290,7 +288,7 @@ const deleteMovie = async (req, res) => {
         console.error(error);
         return res.status(500).json({
             ok: false,
-            message: "SErver error"
+            message: "Server error"
         })
     }
 }

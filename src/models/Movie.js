@@ -176,4 +176,4 @@ const deleteFavService = async (userId, movieId) => {
     }
 }
 
-module.exports = { findMovieService, getAllMoviesService, updateMovieService, getUserFavService, deleteMovieService, deleteFavService, setUserFavService, setUserFavService, addNewMovieService, findMovieByIdService }
+module.exports = { findMovieService, getAllMoviesService, updateMovieService, getUserFavService, deleteMovieService, deleteFavService, setUserFavService, addNewMovieService, findMovieByIdService }

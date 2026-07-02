@@ -29,6 +29,7 @@ app.use('/api/admin/movies', adminRoutes)
 
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => {
-    console.log(`Server running on port : ${PORT}`)
+    console.log(`Arrancado motores en puerto : ${PORT}`)
+    console.log(`Dale Pocholo!!!`)
 })
 

@@ -8,7 +8,7 @@ const adminRoutes = express.Router()
 
 
 
-adminRoutes.get('/:id', getMovieDetails)
+adminRoutes.get('/:id', validateAdmin, getMovieDetails)
 adminRoutes.get('/', validateAdmin, getMovieList)
 adminRoutes.post('/', [validateAdmin, upload.single("imagen"), movieValidator, handleValidation], addNewMovie)
 adminRoutes.put('/:id', [validateAdmin, upload.single("imagen"), movieValidator, handleValidation], updateMovie)

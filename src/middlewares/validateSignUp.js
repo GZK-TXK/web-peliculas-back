@@ -14,7 +14,7 @@ const signupValidator = [
     
     check('password')
         .notEmpty().withMessage("Password is required")
-        .isLength({ min: 4 }).withMessage('Password must be at least 6 characters long'),
+        .isLength({ min: 6 }).withMessage('Password must be at least 6 characters long'),
     
     check("rol")
         .trim()
